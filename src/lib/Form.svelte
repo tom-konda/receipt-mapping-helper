@@ -12,8 +12,8 @@
   let note: string = $state('');
   let step = $state(1);
   let isOnline: boolean = $state(navigator.onLine);
-  // stepごとに「次へ」ボタンの有効/無効を制御する条件を算出
-  const canAdvance = $derived(
+  // stepごとに「次へ」ボタンの有効/無効と、各ステップの操作ボタンの重要度スタイルを切り替える条件を算出
+  const isStepComplete = $derived(
     step === 1 ? image !== null
     : step === 2 ? (latlon.lat !== 0 || latlon.lon !== 0)
     : true
@@ -187,9 +187,9 @@
   <div id="step1">
     <h2>Step.1 レシートの画像を撮る</h2>
     <!-- 次へボタンをファイル選択の上に配置し、撮影後すぐに進めるようにする -->
-    <StepButtonList bind:step={step} {canAdvance} />
+    <StepButtonList bind:step={step} {isStepComplete} />
     <!-- capture属性: モバイル端末でファイル選択ではなくカメラを直接起動させるために指定 -->
-    <input type="file" capture accept="image/*" bind:files={image} class="btn btn-primary"/>
+    <input type="file" capture accept="image/*" bind:files={image} class="btn" class:btn-primary={!isStepComplete} class:btn-secondary={isStepComplete} />
     {#if image != null}
       <Canvas imageList={image} ></Canvas>
     {:else}
@@ -200,8 +200,8 @@
   {#if step === 2}
   <div id="step2">
     <h2>Step.2 現在位置の取得</h2>
-    <StepButtonList bind:step={step} {canAdvance} />
-    <button type="button" onclick="{setCurrentCoordinate}" class="btn btn-primary">GPSによって現在位置を取得する</button>
+    <StepButtonList bind:step={step} {isStepComplete} />
+    <button type="button" onclick="{setCurrentCoordinate}" class="btn" class:btn-primary={!isStepComplete} class:btn-secondary={isStepComplete}>GPSによって現在位置を取得する</button>
     {#if latlon.lat !== 0 || latlon.lon !== 0}
       <p>現在位置は緯度{ latlon.lat }、経度{ latlon.lon }付近です</p>
       {#if isOnline}
@@ -217,7 +217,7 @@
   {#if step === 3}
   <div id="step3">
     <h2>Step.3 メモを取る</h2>
-    <StepButtonList bind:step={step} {canAdvance} />
+    <StepButtonList bind:step={step} {isStepComplete} />
     <div class="note-field">
       <label for="note-input">メモ <span class="optional">（任意）</span></label>
       <textarea

@@ -19,6 +19,8 @@
   --button-hover-border: light-dark(#000fe6, #e6c200);
   /* ボタンとダイアログ等で共有する控えめな枠線色 */
   --color-border-subtle: light-dark(rgba(0, 0, 0, 0.20), rgba(255, 255, 255, 0.25));
+  /* secondaryボタンの非活性時の文字色 */
+  --color-disabled-text: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
 
   /* WCAG 2.5.5 (Level AAA) のタップターゲット最小サイズ 44px を超えつつ、
      周辺レイアウトとのバランスを取って設定 */
@@ -87,6 +89,13 @@ input[type="file"] {
       color: var(--color-primary-text);
     }
   }
+
+  &.btn-secondary {
+    &::file-selector-button {
+      background-color: var(--color-secondary);
+      color: inherit;
+    }
+  }
 }
 
 .btn-primary {
@@ -111,7 +120,7 @@ input[type="file"] {
     opacity: 1;
     cursor: not-allowed;
     background-color: light-dark(#f0f0f0, #1a1a1a);
-    color: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
+    color: var(--color-disabled-text);
     border-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
   }
 }
