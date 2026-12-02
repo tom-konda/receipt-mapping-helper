@@ -22,7 +22,7 @@ description: CSS の実装時に参照すべきルール
 ## CSS のルール設置順
 
 1. 共通ルール
-2. カラースキームごとのルール（`@media (prefers-color-scheme: ...)` 内。上記の通り、色以外の切り替えが必要な場合のみ）
+2. メディアクエリごとのルール（`@media (...)` 内。同じ条件のメディアクエリは 1 つにまとめる。`prefers-color-scheme` は上記の通り、色以外の切り替えが必要な場合のみ）
 
 この順序は `app.css` と Svelte コンポーネントの scoped style の両方に適用する。
 
