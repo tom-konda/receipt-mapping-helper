@@ -24,6 +24,6 @@
   },
   "dependencies": {
     "dexie": "^4",
-    "maplibre-gl": "^5"
+    "maplibre-gl": "^6"
   }
 }

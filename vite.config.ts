@@ -35,6 +35,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg}'],
+        // 地図はオンライン時のみ表示するため、maplibre-gl 関連 (本体・CSS・ワーカー) はプリキャッシュしない
+        globIgnores: ['**/maplibre-gl*'],
         navigateFallback: 'index.html',
       },
     }),

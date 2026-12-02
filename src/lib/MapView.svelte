@@ -19,8 +19,15 @@
   // 同期コールバック内で即時実行 async 関数を呼ぶ形にしている。
   onMount(() => {
     (async () => {
-      const maplibregl = (await import('maplibre-gl')).default;
+      // maplibre-gl v6 は ESM 専用で default export が無いため、名前空間ごと受け取る。
+      const maplibregl = await import('maplibre-gl');
       await import('maplibre-gl/dist/maplibre-gl.css');
+
+      // v6 では Web Worker が別ファイル (maplibre-gl-worker.mjs) になった。
+      // バンドラ経由だと maplibre-gl 側の自動検出では URL を解決できず読み込みに失敗するため、
+      // Vite にワーカーを出力させ、その URL を明示的に渡す (公式ドキュメントの Vite 向け手順)。
+      const workerUrl = (await import('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url')).default;
+      maplibregl.setWorkerUrl(workerUrl);
 
       map = new maplibregl.Map({
         container: mapContainer,
