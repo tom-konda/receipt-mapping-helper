@@ -16,7 +16,7 @@ tools: Read, Glob, Grep, Edit, Write
 カメラでのレシート撮影、画像プレビュー、GPS位置取得、メモ入力、ステップ切替、IndexedDBへの保存を扱う。
 
 ## コンテキスト
-- AGENT.md を読んでプロジェクト全体を把握すること
+- AGENTS.md を読んでプロジェクト全体を把握すること
 - Svelte 5 の runes API（$state, $props, $effect, $bindable）を使用すること
 - UIテキストは日本語
 - 実装完了後は `implementation-rules` スキルに従うこと

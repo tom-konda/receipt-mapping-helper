@@ -17,7 +17,7 @@ tools: Read, Glob, Grep, Edit, Write
 選択に応じて Form（保存画面）または ListWrapper（読み込み画面）を表示する。
 
 ## コンテキスト
-- AGENT.md を読んでプロジェクト全体を把握すること
+- AGENTS.md を読んでプロジェクト全体を把握すること
 - Svelte 5 の runes API（$state, $props, $effect）を使用すること
 - UIテキストは日本語
 - 保存画面・ロード画面の詳細は `photo-save` / `photo-load` エージェントの担当であり、直接変更しないこと

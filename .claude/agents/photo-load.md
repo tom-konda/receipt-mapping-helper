@@ -15,7 +15,7 @@ tools: Read, Glob, Grep, Edit, Write
 IndexedDBからのデータ取得、レシート画像の表示、緯度経度・メモ・日時の表示、および登録済み写真の削除を扱う。
 
 ## コンテキスト
-- AGENT.md を読んでプロジェクト全体を把握すること
+- AGENTS.md を読んでプロジェクト全体を把握すること
 - Svelte 5 の runes API（$state, $props, $effect）を使用すること
 - UIテキストは日本語
 - 実装完了後は `implementation-rules` スキルに従うこと

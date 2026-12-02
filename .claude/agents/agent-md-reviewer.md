@@ -1,6 +1,6 @@
 ---
 name: agent-md-reviewer
-description: AGENT.md およびサブエージェント定義ファイル (.claude/agents/*.md) にコードを読めば明らかに分かる冗長な記述がないかレビューする
+description: AGENTS.md およびサブエージェント定義ファイル (.claude/agents/*.md) にコードを読めば明らかに分かる冗長な記述がないかレビューする
 tools: Read, Glob, Grep
 model: haiku
 ---
