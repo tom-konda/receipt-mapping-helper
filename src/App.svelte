@@ -12,7 +12,7 @@
   <h1>Receipt mapping helper</h1>
   <section class="top-menu">
     <button type="button" class="btn btn-primary btn-top" onclick={() => page = 'save'}>写真を保存する</button>
-    <button type="button" class="btn btn-primary btn-top" onclick={() => page = 'load'}>写真を読み込む</button>
+    <button type="button" class="btn btn-primary btn-top" onclick={() => page = 'load'}>保存した写真を見る</button>
     <a class="btn btn-top" href="https://github.com/tom-konda/receipt-mapping-helper?tab=readme-ov-file#receipt-mapping-helper" target="_blank" rel="noopener noreferrer">アプリの README を読む ↗</a>
   </section>
   {/if}

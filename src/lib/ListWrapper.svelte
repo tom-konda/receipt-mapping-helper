@@ -66,7 +66,7 @@
 <section class="list-wrapper">
   <div>
     {#if !hasLoaded}
-      <button type="button" onclick="{handleLoadButtonClick}" class="btn btn-primary">保存済みデータを表示</button>
+      <button type="button" onclick="{handleLoadButtonClick}" class="btn btn-primary">写真を表示する</button>
     {/if}
   </div>
   {#if hasLoaded && list.length === 0}
