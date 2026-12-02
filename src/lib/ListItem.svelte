@@ -84,7 +84,7 @@
 
   dt {
     font-size: 0.8em;
-    color: #999;
+    color: light-dark(#666, #999);
     margin-top: 0.25rem;
 
     &:first-child {
@@ -105,12 +105,6 @@
 
     @media (orientation: portrait) {
       max-height: 50vh;
-    }
-  }
-
-  @media (prefers-color-scheme: light) {
-    dt {
-      color: #666;
     }
   }
 </style>

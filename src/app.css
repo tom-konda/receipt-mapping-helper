@@ -3,21 +3,22 @@
   line-height: 1.5;
   font-weight: 400;
 
+  /* light-dark() はこの宣言がないと常にライト側の値を返すため、削除しないこと */
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: light-dark(#213547, rgba(255, 255, 255, 0.87));
+  background-color: light-dark(#ffffff, #242424);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-primary: #39e75f;
+  --color-primary: light-dark(#99cc33, #39e75f);
   --color-primary-text: #000000;
-  --color-secondary: #2a2a2a;
-  --button-hover-border: #e6c200;
-  /* ボタンとダイアログ等で共有する控えめな枠線色。カラースキームごとに上書きする */
-  --color-border-subtle: rgba(255, 255, 255, 0.25);
+  --color-secondary: light-dark(#ffffff, #2a2a2a);
+  --button-hover-border: light-dark(#000fe6, #e6c200);
+  /* ボタンとダイアログ等で共有する控えめな枠線色 */
+  --color-border-subtle: light-dark(rgba(0, 0, 0, 0.20), rgba(255, 255, 255, 0.25));
 
   /* WCAG 2.5.5 (Level AAA) のタップターゲット最小サイズ 44px を超えつつ、
      周辺レイアウトとのバランスを取って設定 */
@@ -56,7 +57,7 @@ h1 {
   font-weight: 500;
   font-family: inherit;
   color: inherit;
-  background-color: #1a1a1a;
+  background-color: light-dark(#f9f9f9, #1a1a1a);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -91,6 +92,8 @@ input[type="file"] {
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--color-primary-text);
+  /* ライト時は明るい背景に埋もれないよう、primary より一段暗い緑で縁取る */
+  border-color: light-dark(#88b52e, var(--color-border-subtle));
 
   &:disabled {
     opacity: 0.5;
@@ -107,16 +110,16 @@ input[type="file"] {
   &:disabled {
     opacity: 1;
     cursor: not-allowed;
-    background-color: #1a1a1a;
-    color: rgba(255, 255, 255, 0.3);
-    border-color: rgba(255, 255, 255, 0.15);
+    background-color: light-dark(#f0f0f0, #1a1a1a);
+    color: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
+    border-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
   }
 }
 
 .btn-danger {
-  background-color: #8b2020;
+  background-color: light-dark(#c0392b, #8b2020);
   color: #fff;
-  border: 1px solid #a02020;
+  border: 1px solid light-dark(#e74c3c, #a02020);
 }
 
 /* トップページ専用の大型ボタン修飾子。.btn + variant と併用する */
@@ -125,46 +128,4 @@ input[type="file"] {
   width: 100%;
   padding: 1rem;
   font-size: 1.2em;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-    --color-primary: #99cc33;
-    --color-primary-text: #000000;
-    --button-hover-border: #000fe6;
-    --color-border-subtle: rgba(0, 0, 0, 0.20);
-  }
-
-  .btn {
-    background-color: #f9f9f9;
-    &:hover {
-      border-color: var(--button-hover-border);
-    }
-  }
-
-  .btn-primary {
-    border: 2px solid #88b52e;
-    background-color: var(--color-primary);
-  }
-
-  .btn-secondary {
-    background-color: #ffffff;
-    color: inherit;
-    border: 2px solid var(--color-primary);
-
-    &:disabled {
-      opacity: 1;
-      cursor: not-allowed;
-      background-color: #f0f0f0;
-      color: rgba(0, 0, 0, 0.3);
-      border-color: rgba(0, 0, 0, 0.15);
-    }
-  }
-
-  .btn-danger {
-    background-color: #c0392b;
-    border-color: #e74c3c;
-  }
 }

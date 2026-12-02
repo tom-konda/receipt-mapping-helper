@@ -267,14 +267,14 @@
     font-family: inherit;
     font-size: 1rem;
     line-height: 1.5;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.2));
     border-radius: 8px;
-    background-color: #1a1a1a;
-    color: rgba(255, 255, 255, 0.87);
+    background-color: light-dark(#ffffff, #1a1a1a);
+    color: light-dark(#213547, rgba(255, 255, 255, 0.87));
     resize: vertical;
 
     &::placeholder {
-      color: rgba(255, 255, 255, 0.35);
+      color: light-dark(rgba(33, 53, 71, 0.4), rgba(255, 255, 255, 0.35));
     }
 
     &:focus {
@@ -294,19 +294,5 @@
    ボタン群と視覚的な統一感を持たせる */
 dialog {
   border: 2px solid var(--color-border-subtle);
-}
-
-@media (prefers-color-scheme: light) {
-  .note-field {
-    textarea {
-      background-color: #ffffff;
-      color: #213547;
-      border-color: rgba(0, 0, 0, 0.15);
-
-      &::placeholder {
-        color: rgba(33, 53, 71, 0.4);
-      }
-    }
-  }
 }
 </style>

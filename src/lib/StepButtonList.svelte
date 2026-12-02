@@ -28,11 +28,7 @@
 
   .btn-secondary {
     &:disabled {
-      color: rgba(255, 255, 255, 0.15);
-
-      @media (prefers-color-scheme: light) {
-        color: rgba(0, 0, 0, 0.15);
-      }
+      color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
     }
   }
 }

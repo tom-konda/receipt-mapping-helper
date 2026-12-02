@@ -7,13 +7,22 @@ description: CSS の実装時に参照すべきルール
 
 優先度が高い順に以下の通りとする。
 
-1. CSS のルール設置順
-2. CSS の書き方
+1. カラースキームの扱い
+2. CSS のルール設置順
+3. CSS の書き方
+
+## カラースキームの扱い
+
+ライト/ダークで色を切り替える場合は、共通ルール内で `light-dark(ライトの色, ダークの色)` を使うこと。色の切り替えのために `@media (prefers-color-scheme: ...)` を書かない。
+
+- `light-dark()` は `app.css` の `:root` にある `color-scheme: light dark` が前提。この宣言を削除しないこと
+- 複数箇所で共有する色は `app.css` の `:root` のカスタムプロパティとして `light-dark()` で定義する
+- `light-dark()` は色専用。色以外の値 (画像、`opacity`、`box-shadow` の構造等) をカラースキームで切り替える必要がある場合に限り、`@media (prefers-color-scheme: ...)` を使ってよい
 
 ## CSS のルール設置順
 
 1. 共通ルール
-2. カラースキームごとのルール（`@media (prefers-color-scheme: ...)` 内）
+2. カラースキームごとのルール（`@media (prefers-color-scheme: ...)` 内。上記の通り、色以外の切り替えが必要な場合のみ）
 
 この順序は `app.css` と Svelte コンポーネントの scoped style の両方に適用する。
 
