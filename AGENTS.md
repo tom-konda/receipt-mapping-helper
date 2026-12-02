@@ -17,11 +17,10 @@
 mise経由で pnpm コマンドを実行する（Node バージョン管理のため）。コマンドは package.json を参照。
 
 ## サブエージェント一覧
-- **photo-save**: 写真保存画面の実装 → `.claude/agents/photo-save.md`
-- **photo-load**: 写真ロード画面の実装 → `.claude/agents/photo-load.md`
-- **senior-engineer**: 品質レビュー＆修正オーケストレーター → `.claude/agents/senior-engineer.md`
-- **top-page**: トップページおよび新規コンポーネントの実装 → `.claude/agents/top-page.md`
-- **ui-design**: UI/デザイン改善 → `.claude/agents/ui-design.md`
+サブエージェントはレビュー専用（読み取りのみ）。実装はメインの会話が `.claude/skills/` のスキル（css / photo / implementation-rules）を参照して行う。
+
+- **senior-engineer**: 品質レビューと修正計画の立案 → `.claude/agents/senior-engineer.md`
+- **agent-md-reviewer**: AGENTS.md・サブエージェント定義の冗長記述レビュー → `.claude/agents/agent-md-reviewer.md`
 
 ## サブエージェント運用の教訓
 - サブエージェントにファイル編集を依頼する場合、権限が拒否される可能性を想定しておく
