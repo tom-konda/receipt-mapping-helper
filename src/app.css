@@ -122,6 +122,17 @@ input[type="file"] {
   border: 1px solid light-dark(#e74c3c, #a02020);
 }
 
+/* タブ切り替え用の修飾子。.btn と併用する。
+   選択状態は見た目専用のクラスではなく aria-selected で判定し、支援技術への通知と表示を一致させる */
+.btn-tab {
+  border-radius: 8px 8px 0 0;
+
+  &[aria-selected="true"] {
+    border-color: var(--color-primary);
+    font-weight: 700;
+  }
+}
+
 /* トップページ専用の大型ボタン修飾子。.btn + variant と併用する */
 .btn-top {
   display: block;

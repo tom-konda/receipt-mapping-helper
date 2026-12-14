@@ -1,6 +1,33 @@
 <script lang="ts">
   import { exportReceipts, importReceipts, BackupError } from './backup';
 
+  type tabId = 'export' | 'import';
+  const tabs: Array<{ id: tabId, label: string }> = [
+    { id: 'export', label: 'エクスポート' },
+    { id: 'import', label: 'インポート' },
+  ];
+  let activeTab: tabId = $state('export');
+  let tabRefs: Array<HTMLButtonElement> = $state([]);
+
+  const selectTab = (id: tabId) => {
+    // 前のタブの結果メッセージが別タブに残ると紛らわしいため消す。処理中の進捗表示は残す
+    if (activeTab !== id && !isProcessing) {
+      message = '';
+    }
+    activeTab = id;
+  };
+
+  const handleTabKeydown = (event: KeyboardEvent) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+      return;
+    }
+    event.preventDefault();
+    const current = tabs.findIndex((tab) => tab.id === activeTab);
+    const nextIndex = (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    selectTab(tabs[nextIndex].id);
+    tabRefs[nextIndex].focus();
+  };
+
   let isProcessing: boolean = $state(false);
   let message: string = $state('');
   let exportBlob: Blob | null = $state(null);
@@ -74,18 +101,39 @@
   };
 </script>
 <section class="backup">
-  <h2 id="export-heading">エクスポート</h2>
-  <p>保存したデータを写真ごと JSON ファイルに書き出します。</p>
-  {#if exportUrl && exportBlob}
-    <a class="btn btn-primary" href={exportUrl} download={exportFileName}>ファイルを保存する</a>
-  {:else}
-    <button type="button" class="btn btn-primary" onclick={handleCreateExport} disabled={isProcessing}>エクスポートファイルを作成する</button>
-  {/if}
+  <div class="tab-list" role="tablist" aria-label="データのエクスポート・インポート">
+    {#each tabs as tab, i (tab.id)}
+      <!-- WAI-ARIA の Tabs パターンに従い、選択中のタブだけを Tab キーの移動対象にし、タブ間は矢印キーで移動する -->
+      <button
+        type="button"
+        role="tab"
+        id="tab-{tab.id}"
+        class="btn btn-tab"
+        aria-selected={activeTab === tab.id}
+        aria-controls="panel-{tab.id}"
+        tabindex={activeTab === tab.id ? 0 : -1}
+        bind:this={tabRefs[i]}
+        onclick={() => selectTab(tab.id)}
+        onkeydown={handleTabKeydown}
+      >{tab.label}</button>
+    {/each}
+  </div>
 
-  <h2 id="import-heading">インポート</h2>
-  <p>エクスポートした JSON ファイルを読み込みます。登録日時が同じデータは追加しません。</p>
-  <!-- 一部の Android / iOS のファイル選択画面は .json の MIME 判定が不安定で選べなくなるため、accept で絞らず中身で検証する -->
-  <input type="file" class="btn" aria-labelledby="import-heading" onchange={handleImport} disabled={isProcessing} />
+  <!-- {#if} で切り替えると作成済みのエクスポートファイルが破棄されるため、hidden で表示だけを切り替える -->
+  <div role="tabpanel" id="panel-export" aria-labelledby="tab-export" hidden={activeTab !== 'export'}>
+    <p>保存したデータを写真ごと JSON ファイルに書き出します。</p>
+    {#if exportUrl && exportBlob}
+      <a class="btn btn-primary" href={exportUrl} download={exportFileName}>ファイルを保存する</a>
+    {:else}
+      <button type="button" class="btn btn-primary" onclick={handleCreateExport} disabled={isProcessing}>エクスポートファイルを作成する</button>
+    {/if}
+  </div>
+
+  <div role="tabpanel" id="panel-import" aria-labelledby="tab-import" hidden={activeTab !== 'import'}>
+    <p>エクスポートした JSON ファイルを読み込みます。登録日時が同じデータは追加しません。</p>
+    <!-- 一部の Android / iOS のファイル選択画面は .json の MIME 判定が不安定で選べなくなるため、accept で絞らず中身で検証する -->
+    <input type="file" class="btn btn-primary" aria-label="インポートするファイル" onchange={handleImport} disabled={isProcessing} />
+  </div>
 
   <p role="status">{message}</p>
 </section>
@@ -96,8 +144,15 @@
     margin: 1rem auto;
   }
 
-  h2 {
-    font-size: 1.2em;
-    margin-top: 2rem;
+  .tab-list {
+    display: grid;
+    /* minmax(0, 1fr) にすると、ラベルの文字数が違っても常に同じ幅になる（1fr だけだと長い側が広がる） */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    border-bottom: 2px solid var(--color-border-subtle);
+  }
+
+  [role="tabpanel"] {
+    padding-top: 0.5rem;
   }
 </style>
